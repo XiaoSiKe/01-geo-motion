@@ -1,15 +1,39 @@
 <h1 align="center">🌐 零一地理推理动态</h1>
 
-<p align="center">把地理线索拍成连续的三维镜头，让观众看见每个候选为什么留下或出局。</p>
+<p align="center">从山脊、道路、建筑和光影中读出空间关系，用三维模型呈现地理逻辑推理。</p>
 
-<p align="center"><a href="#安装">安装</a> · <a href="#直接调用">直接调用</a> · <a href="#镜头怎么走">镜头怎么走</a> · <a href="#运行示例">运行示例</a></p>
+<p align="center"><a href="#地形建模">地形建模</a> · <a href="#安装">安装</a> · <a href="#直接调用">直接调用</a> · <a href="#运行示例">运行示例</a></p>
 
-<p align="center"><img src="docs/sightlines.gif" width="768" alt="合成街区中，四个机位向塔顶投射视线。三条被建筑拦截，只有 C 能看见塔顶。"></p>
-
-<p align="center">合成街区示例 · A、B、D 的视线止于建筑，C 能看到塔顶 T。</p>
+<p align="center"><img src="docs/contours.jpg" width="100%" alt="山脊线建模画面，等高线沿山体分层升起，坡度与斜距标在对应的地形位置。"></p>
 
 > [!IMPORTANT]
-> 这是给 Codex 等智能体使用的 Skill。它提供分镜方法、建模和核验步骤，以及可运行的几何示例。真实项目需要相应的数据与渲染环境。只有一张照片时，无法保证推断出唯一地点或准确时间。
+> 用同一机位把模型投回原图，检查峰谷、道路和地标能否同时吻合。只有照片时可以演示空间关系，精确的高程与距离需要实测数据支持。
+
+## 地形建模
+
+从照片中的一个山口出发，沿视线展开高程三角网。镜头掠过山坡，等高线逐层升起，勾出山脊和谷底。拉升看清区域地貌，再俯冲回原来的视角，检查弯道与山峰的相对位置。
+
+<p align="center">
+  <img src="docs/mesh.jpg" width="49%" alt="沿山坡展开的高程三角网与金色视线">
+  <img src="docs/relief.jpg" width="49%" alt="等高线贴回山体表面，显示坡度与高程">
+</p>
+
+<p align="center">高程三角网　·　坡度与遮挡　·　地形表面合成</p>
+
+<p align="center"><img src="docs/regional.jpg" width="100%" alt="从局部山体拉升到区域地形，沿视线连接不同地点"></p>
+
+<p align="center">《山脊线》建模画面 · 零一扬 · 高程数据 Copernicus GLO-30</p>
+
+同样的方法可以用来回答其他地理问题。
+
+| 想知道什么 | 在场景里怎样验证 |
+| --- | --- |
+| 从哪条街能看见塔顶？ | 从镜头向塔顶投射视线，找到第一处遮挡，再沿街移动机位。 |
+| 拍摄者走过哪段山路？ | 沿道路依次预测山口、弯道和建筑出现的顺序，用岔路后的地标复核。 |
+| 拍摄时太阳在哪一侧？ | 让平行光投向同一个受影面，比对影尖方向、长度与时间范围。 |
+| 岸线为什么会移动？ | 把不同水位的岸线贴回坡面，固定观察角度，比较裸露滩面的宽度。 |
+
+[Skill 入口](skills/01-geo-motion/SKILL.md) · [地形建模与俯冲](skills/01-geo-motion/references/terrain.md) · [场景与证据](skills/01-geo-motion/references/scenes.md) · [制作与核验](skills/01-geo-motion/references/production.md)
 
 ## 安装
 
@@ -31,59 +55,30 @@ fi
 
 ## 直接调用
 
-**城市机位复原**
-
 ```text
-用 $01-geo-motion 把这张街景和三处候选机位做成 35 秒视频。
-镜头沿街推进，在楼体模型里检查塔顶是否可见。保留最后一张路口照片做独立复核。
+用 $01-geo-motion，把这张山村照片和高程数据做成三维推理短片。
+从山口展开地形，沿山脊拉升，再俯冲回原机位。
+用山脊轮廓判断朝向，留出画面里的弯道和房屋做独立复核。
 ```
 
-**山地路线筛选**
-
 ```text
-用零一地理推理动态，把这条轨迹和沿途照片做成短片。
-从山口进入高程模型，沿两条岔路同时预测峰谷出现顺序，再回到原图核对。
-如果两条路线都说得通，就把分歧留在画面里。
+用零一地理推理动态，重做这支片子里 12 到 26 秒的日影分析。
+保留原音乐和其他镜头，让太阳沿轨迹移动，实时显示影尖偏差。
 ```
-
-**只改已有视频的一段**
-
-```text
-用 $01-geo-motion 重做 12 到 26 秒的日影筛选。
-保留音乐和其他镜头，让太阳绕过广场，候选时段随影尖偏差逐个退出。
-到下一次重拍再揭晓时间范围。
-```
-
-## 镜头怎么走
-
-| 线索 | 直接在场景里检验 |
-| --- | --- |
-| 街道与建筑 | 从照片里的塔尖出发，跟着视线找到第一处遮挡，再沿街移动机位。 |
-| 山脊与路线 | 沿视线剖开地形，把预测轮廓叠回照片，用岔路之后的地标检验。 |
-| 水位与天气 | 把候选水线铺到坡面上，沿同一方位升到观测层，比较不同时次的亮度。 |
-| 日影与年代 | 用太阳方向驱动投影，用可核实的结构变化约束时间范围。 |
-
-筛选由证据驱动。候选在原位退场，镜头跟随留下的线索推进。旁白、时长、画幅、配色、音乐与揭晓顺序由每个项目决定。
-
-阅读 [Skill 入口](skills/01-geo-motion/SKILL.md)、[场景与证据](skills/01-geo-motion/references/scenes.md) 和 [制作与核验](skills/01-geo-motion/references/production.md)。
 
 ## 运行示例
 
-从仓库根目录运行。拍点换算和几何计算只用 Python 3.9+ 标准库。
+在仓库根目录运行。合成山地示例和基础测试只需要 Python 3.9 或更新版本。
 
 ```bash
-python3 skills/01-geo-motion/scripts/motion.py --fps 30 --bpm 120 --first 0.25 --beats 0 4 12 20
+python3 skills/01-geo-motion/scripts/terrain.py ridge-demo --demo
 python3 -m unittest discover -s tests -v
 ```
 
-使用实测重拍时，可将 `--bpm`、`--first` 和 `--beats` 换成 `--seconds 0.19 1.66 3.07`。帧号从 0 开始。
+打开新生成的 `ridge-demo` 目录，即可取得带 UV 的地形网格、按高程分组的等高线、视点天际线和模型参数。可将两个 OBJ 文件导入支持线元素的三维工具，保持原点与缩放一致。
 
-如需生成上方的动态示例，在隔离环境安装 Pillow。输出文件需使用新名称。
+[地形工具](skills/01-geo-motion/scripts/terrain.py) 还支持 CSV、NumPy 数组和投影坐标为米的北向上 GeoTIFF。输入要求和依赖见[地形指南](skills/01-geo-motion/references/terrain.md)。[几何与节拍工具](skills/01-geo-motion/scripts/motion.py) 可计算相机投影、视线遮挡和音乐拍点所在帧。
 
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install "Pillow>=10.1"
-.venv/bin/python skills/01-geo-motion/scripts/preview.py city.gif
-```
+示例使用合成山地。上方静帧来自独立制作的《山脊线》，完整画面还涉及相机标定、材质、运镜与渲染。
 
-可在 [preview.py](skills/01-geo-motion/scripts/preview.py) 中调整机位、目标点和建筑包围盒。重新运行后，遮挡对象、相交距离和剩余数量会随几何关系改变。
+<sub>高程数据署名 · Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.</sub>

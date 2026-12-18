@@ -1,4 +1,4 @@
 interface:
   display_name: "零一地理推理动态"
-  short_description: "用连续三维镜头展示地理证据、候选筛选、空间复核与音乐卡点"
-  default_prompt: "用 $01-geo-motion 把我提供的素材做成地理推理视频，让镜头跟随证据，直接在三维场景中筛选和复核。"
+  short_description: "用地形建模和连续三维镜头呈现地点、方向、路线与时间的地理逻辑推理"
+  default_prompt: "用 $01-geo-motion 从我提供的地理线索出发，建立三维模型，用连续镜头展示推理和复核过程。"
